@@ -29,3 +29,1028 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; padding-bottom: 60px; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: grid; place-items: center; font-size: 20px; font-weight: bold;
+    }
+    h1 { font-size: 1.35rem; letter-spacing: 0.3px; }
+    .subtitle { font-size: 0.8rem; color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 90px; font-family: inherit; }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row > .grow { flex: 1; min-width: 180px; }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    button:hover { filter: brightness(1.12); }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); color: #0b0f19; border-color: transparent; }
+    .btn-primary:hover { background: var(--accent-hover); filter: none; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
+    .btn-danger:hover { background: var(--danger-hover); filter: none; }
+    .btn-success { background: var(--success); color: #052e1c; border-color: transparent; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-icon { padding: 5px 8px; font-size: 0.8rem; border-radius: 7px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0 2px;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .chip button:hover { color: var(--danger); }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .player-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .player-card.revealed { border-color: var(--accent); }
+    .player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .player-name { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-info {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--info);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .assignment-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .assignment-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 4px; }
+    .assignment-value {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 28px;
+    }
+    .word-pill {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+    }
+    .blurred {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .player-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { background: var(--surface); color: var(--muted); }
+    .tab.active { background: var(--accent); color: #0b0f19; border-color: transparent; }
+
+    .feed-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feed-item:last-child { border-bottom: none; }
+    .feed-time { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+    .victory-banner {
+      text-align: center;
+      padding: 28px 18px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(16,185,129,0.14));
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    .victory-banner h2 { justify-content: center; font-size: 1.6rem; color: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .modal h3 { margin-bottom: 8px; font-size: 1.15rem; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 1100;
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🎯</div>
+        <div>
+          <h1>Word Assassin</h1>
+          <div class="subtitle">Pass-and-play game manager</div>
+        </div>
+      </div>
+      <div class="row" id="headerActions"></div>
+    </header>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView">
+      <div class="card">
+        <h2>
+          <span>1. Add Players</span>
+          <span class="badge" id="playerCountBadge">0 players</span>
+        </h2>
+        <form id="addPlayerForm" class="row" style="margin-bottom: 12px;">
+          <input id="playerNameInput" type="text" class="grow" placeholder="Add names (comma-separated for voice: Mitch, Ross, Claudia)" autocomplete="off" />
+          <button type="submit" class="btn-primary">+ Add</button>
+        </form>
+        <label for="bulkPlayersInput">Or bulk paste / dictate a list (commas, semicolons, or new lines)</label>
+        <textarea id="bulkPlayersInput" placeholder="Mitch, Ross, Claudia, Justin..."></textarea>
+        <div class="row" style="margin-top: 8px; justify-content: space-between;">
+          <button type="button" id="btnImportBulkPlayers" class="btn-sm">Import List</button>
+          <button type="button" id="btnClearPlayers" class="btn-sm btn-danger">Clear All</button>
+        </div>
+        <div class="chips" id="playerChips"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Kill Word Pool</h2>
+        <label for="wordSourceSelect">Word source</label>
+        <select id="wordSourceSelect" style="margin-bottom: 10px;">
+          <option value="builtin">Built-in everyday words (120+ words)</option>
+          <option value="custom">Custom word list only</option>
+          <option value="both">Combine built-in + custom words</option>
+        </select>
+        <div id="customWordsWrap" class="hidden">
+          <label for="customWordsInput">Custom words (comma or newline separated)</label>
+          <textarea id="customWordsInput" placeholder="pancake, umbrella, Tuesday, bicycle..."></textarea>
+        </div>
+      </div>
+
+      <button id="btnStartGame" class="btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;">
+        🚀 Start Game & Randomize Targets
+      </button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div id="victoryBanner" class="victory-banner hidden">
+        <h2>🏆 Winner!</h2>
+        <div id="victoryText" style="font-size: 1.25rem; font-weight: 700; margin: 8px 0 14px;"></div>
+        <button id="btnVictoryNewGame" class="btn-primary">New Game (Same Players)</button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val" id="statAlive">0</div>
+          <div class="stat-lbl">Alive</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statEliminated">0</div>
+          <div class="stat-lbl">Eliminated</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statKills">0</div>
+          <div class="stat-lbl">Total Kills</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+          <div class="row">
+            <button id="btnToggleAll" class="btn-sm">👁 Show All</button>
+            <button id="btnUndo" class="btn-sm" disabled>↩ Undo Last Kill</button>
+          </div>
+          <button id="btnOpenEscalate" class="btn-sm btn-primary">⚡ Accelerate Game</button>
+        </div>
+        <div class="muted" style="font-size: 0.8rem;">
+          All dossiers start hidden so nobody gets spoiled. Hand the device to a player and tap their <strong>Reveal</strong> button.
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="players">Active Agents</button>
+        <button class="tab" data-tab="leaderboard">Leaderboard</button>
+        <button class="tab" data-tab="feed">Kill Feed</button>
+      </div>
+
+      <div id="tabPlayers"></div>
+      <div id="tabLeaderboard" class="card hidden"></div>
+      <div id="tabFeed" class="card hidden"></div>
+    </section>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn">Cancel</button>
+        <button id="confirmOkBtn" class="btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Escalation Modal -->
+  <div id="escalateModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>⚡ Accelerate Game</h3>
+      <p>Speed things up by giving every living player a second option to eliminate someone:</p>
+      <div style="display: grid; gap: 10px; margin-bottom: 16px;">
+        <button id="btnEscWord" class="btn-sm" style="justify-content: flex-start; padding: 12px;">📝 Add a 2nd Word Only</button>
+        <button id="btnEscTarget" class="btn-sm" style="justify-content: flex-start; padding: 12px;">🎯 Add a 2nd Target Only</button>
+        <button id="btnEscBoth" class="btn-primary" style="justify-content: flex-start; padding: 12px;">🔥 Add Both (2nd Target + 2nd Word)</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseEscalate">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "word_assassin_state_v2";
+
+    const BUILTIN_WORDS = [
+      "umbrella","pancake","whisper","cactus","tornado","penguin","velvet","compass","pickle","thunder",
+      "squirrel","lantern","waffle","giraffe","mustache","volcano","pretzel","bubble","dolphin","feather",
+      "gravity","hammock","igloo","jacket","kangaroo","lemonade","magnet","noodle","octopus","pillow",
+      "quartz","rainbow","sandwich","tractor","unicorn","violin","walrus","yogurt","zipper","anchor",
+      "balloon","carousel","diamond","eclipse","flamingo","glacier","hedgehog","island","jigsaw","kettle",
+      "lobster","meadow","napkin","orchestra","pyramid","quiver","rocket","snowflake","telescope","utensil",
+      "vanilla","windmill","xylophone","yacht","zucchini","avocado","bicycle","chimney","dragon","espresso",
+      "fountain","guitar","horizon","impulse","jungle","kitchen","luggage","mermaid","notebook","oatmeal",
+      "parrot","quicksand","raccoon","statue","treasure","universe","village","waterfall","backpack","cinnamon",
+      "dinosaur","elevator","firework","gazelle","harmony","icicle","jellybean","koala","library","mushroom",
+      "necklace","origami","pineapple","question","reindeer","sunflower","trumpet","vacation","whispering","blanket",
+      "caterpillar","doorbell","emerald","flamingo","gondola","hurricane","illusion","janitor","ketchup","lantern"
+    ];
+
+    let state = {
+      phase: "setup",
+      roster: [],
+      wordSource: "builtin",
+      customWords: "",
+      players: [], // { id, name, alive, kills, hidden, targetId, word, target2Id, word2 }
+      usedWords: [],
+      history: [],
+      feed: [],
+      escalated: { target2: false, word2: false },
+      activeTab: "players"
+    };
+
+    let confirmCallback = null;
+    let toastTimer = null;
+
+    function uid() {
+      return Math.random().toString(36).slice(2, 9);
+    }
+
+    function parseNames(raw) {
+      return String(raw || "")
+        .split(/[\r\n,;，]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openConfirm({ title, message, okText = "Confirm", okClass = "btn-primary", onConfirm }) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      const okBtn = document.getElementById("confirmOkBtn");
+      okBtn.textContent = okText;
+      okBtn.className = okClass;
+      confirmCallback = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirm() {
+      document.getElementById("confirmModal").classList.remove("open");
+      confirmCallback = null;
+    }
+
+    function getWordPool() {
+      const custom = parseNames(state.customWords);
+      if (state.wordSource === "custom") return [...new Set(custom)];
+      if (state.wordSource === "both") return [...new Set([...BUILTIN_WORDS, ...custom])];
+      return [...new Set(BUILTIN_WORDS)];
+    }
+
+    function drawWord() {
+      const pool = getWordPool();
+      if (pool.length === 0) return "banana";
+      let available = pool.filter(w => !state.usedWords.includes(w.toLowerCase()));
+      if (available.length === 0) {
+        state.usedWords = [];
+        available = pool;
+      }
+      const picked = available[Math.floor(Math.random() * available.length)];
+      state.usedWords.push(picked.toLowerCase());
+      return picked;
+    }
+
+    function getPlayer(id) {
+      return state.players.find(p => p.id === id);
+    }
+
+    function getAlivePlayers() {
+      return state.players.filter(p => p.alive);
+    }
+
+    function addRosterNames(raw) {
+      const names = parseNames(raw);
+      if (!names.length) return 0;
+      let added = 0;
+      names.forEach(name => {
+        const exists = state.roster.some(n => n.toLowerCase() === name.toLowerCase());
+        if (!exists) {
+          state.roster.push(name);
+          added++;
+        }
+      });
+      saveState();
+      renderSetup();
+      return added;
+    }
+
+    function startGame() {
+      if (state.roster.length < 3) {
+        showToast("Add at least 3 players to start.");
+        return;
+      }
+      const pool = getWordPool();
+      if (state.wordSource === "custom" && pool.length < state.roster.length) {
+        showToast("Add more custom words (at least 1 per player).");
+        return;
+      }
+
+      state.usedWords = [];
+      state.history = [];
+      state.feed = [];
+      state.escalated = { target2: false, word2: false };
+      state.activeTab = "players";
+
+      const ordered = shuffle(state.roster);
+      const players = ordered.map(name => ({
+        id: uid(),
+        name,
+        alive: true,
+        kills: 0,
+        hidden: true, // Default hidden for pass-and-play
+        targetId: null,
+        word: drawWord(),
+        target2Id: null,
+        word2: null
+      }));
+
+      for (let i = 0; i < players.length; i++) {
+        players[i].targetId = players[(i + 1) % players.length].id;
+      }
+
+      state.players = players;
+      state.phase = "playing";
+      saveState();
+      render();
+      showToast("Game started! All dossiers are hidden.");
+    }
+
+    function pushHistory() {
+      state.history.push(JSON.stringify({
+        players: state.players,
+        usedWords: state.usedWords,
+        feed: state.feed,
+        escalated: state.escalated
+      }));
+      if (state.history.length > 30) state.history.shift();
+    }
+
+    function confirmKill(killerId, slot = 1) {
+      const killer = getPlayer(killerId);
+      if (!killer || !killer.alive) return;
+      const targetId = slot === 2 ? killer.target2Id : killer.targetId;
+      const target = getPlayer(targetId);
+      if (!target || !target.alive) return;
+
+      const labelTarget = killer.hidden ? "their target" : target.name;
+      openConfirm({
+        title: "Confirm Elimination?",
+        message: `Mark ${killer.name} as eliminating ${labelTarget}? They will inherit their target and word.`,
+        okText: "Yes, Eliminate",
+        okClass: "btn-danger",
+        onConfirm: () => {
+          pushHistory();
+          const usedWord = slot === 2 ? killer.word2 : killer.word;
+          target.alive = false;
+          killer.kills += 1;
+
+          // Inherit target's primary target & word into the slot used
+          if (slot === 2) {
+            killer.target2Id = target.targetId === killer.id ? null : target.targetId;
+            killer.word2 = target.word || drawWord();
+          } else {
+            killer.targetId = target.targetId;
+            killer.word = target.word;
+          }
+
+          // Reassign anyone else who was targeting the eliminated player
+          state.players.forEach(p => {
+            if (!p.alive || p.id === killer.id) return;
+            if (p.targetId === target.id) {
+              p.targetId = target.targetId === p.id ? killer.id : target.targetId;
+            }
+            if (p.target2Id === target.id) {
+              p.target2Id = (target.target2Id && target.target2Id !== p.id) ? target.target2Id : null;
+            }
+          });
+
+          state.feed.unshift({
+            text: `${killer.name} eliminated ${target.name}` + (usedWord ? ` with "${usedWord}"` : ""),
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          });
+
+          saveState();
+          render();
+          showToast(`${killer.name} scored a kill!`);
+        }
+      });
+    }
+
+    function undoLastKill() {
+      if (!state.history.length) return;
+      openConfirm({
+        title: "Undo Last Action?",
+        message: "Revert the game state back to right before the last kill or escalation?",
+        okText: "Undo",
+        okClass: "btn-primary",
+        onConfirm: () => {
+          const prev = JSON.parse(state.history.pop());
+          state.players = prev.players;
+          state.usedWords = prev.usedWords;
+          state.feed = prev.feed;
+          state.escalated = prev.escalated;
+          saveState();
+          render();
+          showToast("Last action undone.");
+        }
+      });
+    }
+
+    function rerollWord(playerId, slot = 1) {
+      const p = getPlayer(playerId);
+      if (!p) return;
+      const newWord = drawWord();
+      if (slot === 2) p.word2 = newWord;
+      else p.word = newWord;
+      saveState();
+      render();
+      showToast(p.hidden ? `${p.name}'s word re-rolled (still hidden).` : `${p.name}'s word is now "${newWord}".`);
+    }
+
+    function applyEscalation(mode) {
+      const alive = getAlivePlayers();
+      if (alive.length < 2) return;
+      document.getElementById("escalateModal").classList.remove("open");
+
+      openConfirm({
+        title: "Accelerate Game?",
+        message: `Apply "${mode === "both" ? "2nd Target + 2nd Word" : mode === "word" ? "2nd Word Only" : "2nd Target Only"}" to all ${alive.length} living players?`,
+        okText: "Apply Escalation",
+        okClass: "btn-primary",
+        onConfirm: () => {
+          pushHistory();
+          if (mode === "word" || mode === "both") {
+            alive.forEach(p => { p.word2 = drawWord(); });
+            state.escalated.word2 = true;
+          }
+          if (mode === "target" || mode === "both") {
+            const ids = alive.map(p => p.id);
+            const shuffled = shuffle(ids);
+            alive.forEach((p, idx) => {
+              let cand = shuffled[(idx + 1) % shuffled.length];
+              if (cand === p.id || (alive.length > 2 && cand === p.targetId)) {
+                const alt = alive.find(x => x.id !== p.id && x.id !== p.targetId);
+                cand = alt ? alt.id : cand;
+              }
+              p.target2Id = cand;
+            });
+            state.escalated.target2 = true;
+          }
+          state.feed.unshift({
+            text: `⚡ Game accelerated: added ${mode === "both" ? "2nd target & 2nd word" : mode === "word" ? "2nd word" : "2nd target"}`,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          });
+          saveState();
+          render();
+          showToast("Escalation applied!");
+        }
+      });
+    }
+
+    function renderSetup() {
+      document.getElementById("setupView").classList.remove("hidden");
+      document.getElementById("gameView").classList.add("hidden");
+      document.getElementById("headerActions").innerHTML = "";
+
+      document.getElementById("playerCountBadge").textContent =
+        `${state.roster.length} player${state.roster.length === 1 ? "" : "s"}`;
+
+      const chips = document.getElementById("playerChips");
+      chips.innerHTML = "";
+      state.roster.forEach((name, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.innerHTML = `<span>${escapeHtml(name)}</span>`;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "×";
+        del.title = "Remove";
+        del.onclick = () => {
+          state.roster.splice(idx, 1);
+          saveState();
+          renderSetup();
+        };
+        chip.appendChild(del);
+        chips.appendChild(chip);
+      });
+
+      document.getElementById("wordSourceSelect").value = state.wordSource;
+      document.getElementById("customWordsInput").value = state.customWords;
+      document.getElementById("customWordsWrap").classList.toggle("hidden", state.wordSource === "builtin");
+    }
+
+    function renderGame() {
+      document.getElementById("setupView").classList.add("hidden");
+      document.getElementById("gameView").classList.remove("hidden");
+
+      const headerActions = document.getElementById("headerActions");
+      headerActions.innerHTML = `
+        <button id="btnResetToSetup" class="btn-sm">⚙ Setup</button>
+      `;
+      document.getElementById("btnResetToSetup").onclick = () => {
+        openConfirm({
+          title: "Return to Setup?",
+          message: "Going back to setup will end the current game and clear active assignments. Your player list will stay saved.",
+          okText: "End Game & Setup",
+          okClass: "btn-danger",
+          onConfirm: () => {
+            state.phase = "setup";
+            saveState();
+            render();
+          }
+        });
+      };
+
+      const alive = getAlivePlayers();
+      const eliminated = state.players.filter(p => !p.alive);
+      const totalKills = state.players.reduce((s, p) => s + p.kills, 0);
+
+      document.getElementById("statAlive").textContent = alive.length;
+      document.getElementById("statEliminated").textContent = eliminated.length;
+      document.getElementById("statKills").textContent = totalKills;
+
+      document.getElementById("btnUndo").disabled = state.history.length === 0;
+      const allHidden = alive.every(p => p.hidden);
+      document.getElementById("btnToggleAll").textContent = allHidden ? "👁 Show All" : "🙈 Hide All";
+
+      const victory = document.getElementById("victoryBanner");
+      if (alive.length === 1) {
+        victory.classList.remove("hidden");
+        document.getElementById("victoryText").textContent = `${alive[0].name} wins with ${alive[0].kills} kill${alive[0].kills === 1 ? "" : "s"}!`;
+      } else {
+        victory.classList.add("hidden");
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.tab === state.activeTab);
+      });
+      document.getElementById("tabPlayers").classList.toggle("hidden", state.activeTab !== "players");
+      document.getElementById("tabLeaderboard").classList.toggle("hidden", state.activeTab !== "leaderboard");
+      document.getElementById("tabFeed").classList.toggle("hidden", state.activeTab !== "feed");
+
+      // Active Players
+      const listEl = document.getElementById("tabPlayers");
+      listEl.innerHTML = "";
+      alive.forEach(p => {
+        const target = getPlayer(p.targetId);
+        const target2 = p.target2Id ? getPlayer(p.target2Id) : null;
+        const blurClass = p.hidden ? "blurred" : "";
+
+        const card = document.createElement("div");
+        card.className = "player-card" + (p.hidden ? "" : " revealed");
+
+        let html = `
+          <div class="player-header">
+            <div class="player-name">
+              <span>${escapeHtml(p.name)}</span>
+              <span class="badge">${p.kills} kill${p.kills === 1 ? "" : "s"}</span>
+            </div>
+            <button class="btn-sm" data-action="toggle-hide" data-id="${p.id}">
+              ${p.hidden ? "👁 Reveal" : "🙈 Hide"}
+            </button>
+          </div>
+          <div class="assignment-grid">
+            <div class="assignment-box">
+              <div class="assignment-label">Primary Target</div>
+              <div class="assignment-value">
+                <span class="${blurClass}">${target ? escapeHtml(target.name) : "—"}</span>
+              </div>
+            </div>
+            <div class="assignment-box">
+              <div class="assignment-label">Primary Kill Word</div>
+              <div class="assignment-value">
+                <span class="word-pill ${blurClass}">${escapeHtml(p.word || "—")}</span>
+                <button class="btn-icon" title="Re-roll primary word" data-action="reroll" data-slot="1" data-id="${p.id}">↻</button>
+              </div>
+            </div>
+        `;
+
+        if (target2) {
+          html += `
+            <div class="assignment-box">
+              <div class="assignment-label">2nd Target</div>
+              <div class="assignment-value">
+                <span class="${blurClass}">${escapeHtml(target2.name)}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (p.word2) {
+          html += `
+            <div class="assignment-box">
+              <div class="assignment-label">2nd Kill Word</div>
+              <div class="assignment-value">
+                <span class="word-pill ${blurClass}">${escapeHtml(p.word2)}</span>
+                <button class="btn-icon" title="Re-roll 2nd word" data-action="reroll" data-slot="2" data-id="${p.id}">↻</button>
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          </div>
+          <div class="player-actions">
+            <button class="btn-sm btn-danger" data-action="kill" data-slot="1" data-id="${p.id}">
+              ☠ Confirm Kill${target2 ? " (Target 1)" : ""}
+            </button>
+        `;
+        if (target2) {
+          html += `
+            <button class="btn-sm btn-danger" data-action="kill" data-slot="2" data-id="${p.id}">
+              ☠ Confirm Kill (Target 2)
+            </button>
+          `;
+        }
+        html += `</div>`;
+        card.innerHTML = html;
+        listEl.appendChild(card);
+      });
+
+      // Leaderboard
+      const lbEl = document.getElementById("tabLeaderboard");
+      const sorted = [...state.players].sort((a, b) => (b.kills - a.kills) || (b.alive - a.alive));
+      lbEl.innerHTML = sorted.map((p, i) => `
+        <div class="feed-item">
+          <div>
+            <strong>#${i + 1} ${escapeHtml(p.name)}</strong>
+            <span class="badge ${p.alive ? "badge-info" : ""}" style="margin-left: 6px;">${p.alive ? "Alive" : "Out"}</span>
+          </div>
+          <div><strong>${p.kills}</strong> kill${p.kills === 1 ? "" : "s"}</div>
+        </div>
+      `).join("");
+
+      // Feed
+      const feedEl = document.getElementById("tabFeed");
+      feedEl.innerHTML = state.feed.length
+        ? state.feed.map(f => `<div class="feed-item"><span>${escapeHtml(f.text)}</span><span class="feed-time">${f.time}</span></div>`).join("")
+        : `<div class="muted">No eliminations recorded yet.</div>`;
+    }
+
+    function render() {
+      if (state.phase === "playing") renderGame();
+      else renderSetup();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      render();
+
+      document.getElementById("addPlayerForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const input = document.getElementById("playerNameInput");
+        const added = addRosterNames(input.value);
+        input.value = "";
+        if (added > 0) showToast(`Added ${added} player${added === 1 ? "" : "s"}.`);
+      });
+
+      document.getElementById("btnImportBulkPlayers").addEventListener("click", () => {
+        const ta = document.getElementById("bulkPlayersInput");
+        const added = addRosterNames(ta.value);
+        ta.value = "";
+        if (added > 0) showToast(`Imported ${added} player${added === 1 ? "" : "s"}.`);
+      });
+
+      document.getElementById("btnClearPlayers").addEventListener("click", () => {
+        if (!state.roster.length) return;
+        openConfirm({
+          title: "Clear All Players?",
+          message: "Remove everyone from the player list?",
+          okText: "Clear All",
+          okClass: "btn-danger",
+          onConfirm: () => {
+            state.roster = [];
+            saveState();
+            renderSetup();
+          }
+        });
+      });
+
+      document.getElementById("wordSourceSelect").addEventListener("change", e => {
+        state.wordSource = e.target.value;
+        saveState();
+        renderSetup();
+      });
+
+      document.getElementById("customWordsInput").addEventListener("input", e => {
+        state.customWords = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("btnStartGame").addEventListener("click", startGame);
+
+      document.getElementById("btnVictoryNewGame").addEventListener("click", () => {
+        openConfirm({
+          title: "Start New Game?",
+          message: "Randomize fresh targets and words with the same player list?",
+          okText: "Start New Game",
+          okClass: "btn-primary",
+          onConfirm: startGame
+        });
+      });
+
+      document.getElementById("btnToggleAll").addEventListener("click", () => {
+        const alive = getAlivePlayers();
+        const shouldShow = alive.every(p => p.hidden);
+        alive.forEach(p => { p.hidden = !shouldShow; });
+        saveState();
+        renderGame();
+      });
+
+      document.getElementById("btnUndo").addEventListener("click", undoLastKill);
+
+      document.getElementById("btnOpenEscalate").addEventListener("click", () => {
+        document.getElementById("escalateModal").classList.add("open");
+      });
+      document.getElementById("btnCloseEscalate").addEventListener("click", () => {
+        document.getElementById("escalateModal").classList.remove("open");
+      });
+      document.getElementById("btnEscWord").addEventListener("click", () => applyEscalation("word"));
+      document.getElementById("btnEscTarget").addEventListener("click", () => applyEscalation("target"));
+      document.getElementById("btnEscBoth").addEventListener("click", () => applyEscalation("both"));
+
+      document.getElementById("tabPlayers").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const { action, id, slot } = btn.dataset;
+        if (action === "toggle-hide") {
+          const p = getPlayer(id);
+          if (p) { p.hidden = !p.hidden; saveState(); renderGame(); }
+        } else if (action === "reroll") {
+          rerollWord(id, Number(slot));
+        } else if (action === "kill") {
+          confirmKill(id, Number(slot));
+        }
+      });
+
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          state.activeTab = tab.dataset.tab;
+          saveState();
+          renderGame();
+        });
+      });
+
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (fn) fn();
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", e => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
