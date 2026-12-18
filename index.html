@@ -118,6 +118,7 @@
     .btn-primary:hover { background: var(--accent-hover); filter: none; }
     .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
     .btn-danger:hover { background: var(--danger-hover); filter: none; }
+    .btn-snipe { background: rgba(56, 189, 248, 0.16); color: var(--info); border-color: rgba(56, 189, 248, 0.45); }
     .btn-success { background: var(--success); color: #052e1c; border-color: transparent; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
     .btn-icon { padding: 5px 8px; font-size: 0.8rem; border-radius: 7px; }
@@ -669,11 +670,66 @@
       });
     }
 
+    function confirmSnipe(assassinId, slot = 1) {
+      const assassin = getPlayer(assassinId);
+      if (!assassin || !assassin.alive) return;
+      const targetId = slot === 2 ? assassin.target2Id : assassin.targetId;
+      const target = getPlayer(targetId);
+      if (!target || !target.alive) return;
+
+      const labelTarget = assassin.hidden ? "their target" : target.name;
+      openConfirm({
+        title: "Confirm Snipe?",
+        message: `Did ${labelTarget} snipe ${assassin.name}? ${assassin.name} will be eliminated instead, and ${labelTarget} will inherit their assignment.`,
+        okText: "Yes, Sniped",
+        okClass: "btn-primary",
+        onConfirm: () => {
+          pushHistory();
+          const wordUsed = slot === 2 ? assassin.word2 : assassin.word;
+          assassin.alive = false;
+          target.kills += 1;
+
+          // Target inherits the sniped assassin's assignment
+          if (slot === 2) {
+            if (assassin.target2Id && assassin.target2Id !== target.id) {
+              target.target2Id = assassin.target2Id;
+            }
+            if (assassin.word2) {
+              target.word2 = assassin.word2;
+            }
+          } else {
+            target.targetId = assassin.targetId === target.id ? (target.targetId || assassin.id) : assassin.targetId;
+            if (assassin.word) target.word = assassin.word;
+          }
+
+          // Reassign anyone else who was targeting the eliminated assassin
+          state.players.forEach(p => {
+            if (!p.alive || p.id === target.id) return;
+            if (p.targetId === assassin.id) {
+              p.targetId = target.id;
+            }
+            if (p.target2Id === assassin.id) {
+              p.target2Id = target.id;
+            }
+          });
+
+          state.feed.unshift({
+            text: `🛡 ${target.name} sniped ${assassin.name}` + (wordUsed ? ` (guessed "${wordUsed}")` : ""),
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          });
+
+          saveState();
+          render();
+          showToast(`${target.name} sniped ${assassin.name}!`);
+        }
+      });
+    }
+
     function undoLastKill() {
       if (!state.history.length) return;
       openConfirm({
         title: "Undo Last Action?",
-        message: "Revert the game state back to right before the last kill or escalation?",
+        message: "Revert the game state back to right before the last kill, snipe, or escalation?",
         okText: "Undo",
         okClass: "btn-primary",
         onConfirm: () => {
@@ -895,11 +951,17 @@
             <button class="btn-sm btn-danger" data-action="kill" data-slot="1" data-id="${p.id}">
               ☠ Confirm Kill${target2 ? " (Target 1)" : ""}
             </button>
+            <button class="btn-sm btn-snipe" data-action="snipe" data-slot="1" data-id="${p.id}">
+              🛡 Sniped${target2 ? " (Slot 1)" : ""}
+            </button>
         `;
         if (target2) {
           html += `
             <button class="btn-sm btn-danger" data-action="kill" data-slot="2" data-id="${p.id}">
               ☠ Confirm Kill (Target 2)
+            </button>
+            <button class="btn-sm btn-snipe" data-action="snipe" data-slot="2" data-id="${p.id}">
+              🛡 Sniped (Slot 2)
             </button>
           `;
         }
@@ -1025,6 +1087,8 @@
           rerollWord(id, Number(slot));
         } else if (action === "kill") {
           confirmKill(id, Number(slot));
+        } else if (action === "snipe") {
+          confirmSnipe(id, Number(slot));
         }
       });
 
