@@ -639,7 +639,6 @@
           target.alive = false;
           killer.kills += 1;
 
-          // Inherit target's primary target & word into the slot used
           if (slot === 2) {
             killer.target2Id = target.targetId === killer.id ? null : target.targetId;
             killer.word2 = target.word || drawWord();
@@ -648,7 +647,6 @@
             killer.word = target.word;
           }
 
-          // Reassign anyone else who was targeting the eliminated player
           state.players.forEach(p => {
             if (!p.alive || p.id === killer.id) return;
             if (p.targetId === target.id) {
@@ -694,12 +692,22 @@
     function rerollWord(playerId, slot = 1) {
       const p = getPlayer(playerId);
       if (!p) return;
-      const newWord = drawWord();
-      if (slot === 2) p.word2 = newWord;
-      else p.word = newWord;
-      saveState();
-      render();
-      showToast(p.hidden ? `${p.name}'s word re-rolled (still hidden).` : `${p.name}'s word is now "${newWord}".`);
+      const whichWord = slot === 2 ? "2nd kill word" : "primary kill word";
+
+      openConfirm({
+        title: "Re-roll Kill Word?",
+        message: `Replace ${p.name}'s ${whichWord} with a new random word?`,
+        okText: "Yes, Re-roll",
+        okClass: "btn-primary",
+        onConfirm: () => {
+          const newWord = drawWord();
+          if (slot === 2) p.word2 = newWord;
+          else p.word = newWord;
+          saveState();
+          render();
+          showToast(p.hidden ? `${p.name}'s word re-rolled (still hidden).` : `${p.name}'s word is now "${newWord}".`);
+        }
+      });
     }
 
     function applyEscalation(mode) {
@@ -816,7 +824,6 @@
         victory.classList.add("hidden");
       }
 
-      // Tabs
       document.querySelectorAll(".tab").forEach(t => {
         t.classList.toggle("active", t.dataset.tab === state.activeTab);
       });
@@ -824,7 +831,6 @@
       document.getElementById("tabLeaderboard").classList.toggle("hidden", state.activeTab !== "leaderboard");
       document.getElementById("tabFeed").classList.toggle("hidden", state.activeTab !== "feed");
 
-      // Active Players
       const listEl = document.getElementById("tabPlayers");
       listEl.innerHTML = "";
       alive.forEach(p => {
@@ -902,7 +908,6 @@
         listEl.appendChild(card);
       });
 
-      // Leaderboard
       const lbEl = document.getElementById("tabLeaderboard");
       const sorted = [...state.players].sort((a, b) => (b.kills - a.kills) || (b.alive - a.alive));
       lbEl.innerHTML = sorted.map((p, i) => `
@@ -915,7 +920,6 @@
         </div>
       `).join("");
 
-      // Feed
       const feedEl = document.getElementById("tabFeed");
       feedEl.innerHTML = state.feed.length
         ? state.feed.map(f => `<div class="feed-item"><span>${escapeHtml(f.text)}</span><span class="feed-time">${f.time}</span></div>`).join("")
